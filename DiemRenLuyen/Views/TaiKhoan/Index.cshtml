@@ -1,0 +1,81 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<TaiKhoan>
+
+
+
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <h2>Quản lý tài khoản</h2>
+
+                <a class="btn btn-success mb-2" href="/TaiKhoan/Create">➕ Thêm tài khoản</a>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Tên đăng nhập</th>
+                            <th>Mật khẩu</th>
+                            <th>Vai trò</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.TenDangNhap</td>
+                                <td>@item.MatKhau</td>
+                                <td>@item.VaiTro</td>
+                                <td>
+                                    <a class="btn btn-primary btn-sm" href="/TaiKhoan/Edit/@item.TenDangNhap">✏️ Sửa</a>
+                                    <a class="btn btn-danger btn-sm" href="/TaiKhoan/Delete/@item.TenDangNhap">🗑️ Xóa</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (ViewBag.Success != null)
+                {
+                    <div class="alert alert-success">
+                        @ViewBag.Success
+                    </div>
+                }
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

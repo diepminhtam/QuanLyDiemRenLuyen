@@ -1,0 +1,76 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<DiemRenLuyen.Models.SinhVienModels.DotDanhGia>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <h2 class="mt-3">Danh sách đợt đánh giá</h2>
+                <a asp-action="Create" class="btn btn-primary mb-3">➕ Tạo đợt mới</a>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Mã đợt</th>
+                            <th>Học kỳ</th>
+                            <th>Năm học</th>
+                            <th>Bắt đầu</th>
+                            <th>Kết thúc</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MaDot</td>
+                                <td>@item.HocKy</td>
+                                <td>@item.NamHoc</td>
+                                <td>@item.ThoiGianBatDau.ToShortDateString()</td>
+                                <td>@item.ThoiGianKetThuc.ToShortDateString()</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.MaDot" class="btn btn-sm btn-warning">Sửa</a>
+                                    <form asp-action="Delete" asp-route-id="@item.MaDot" method="post" style="display:inline">
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xoá đợt này?');">Xoá</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

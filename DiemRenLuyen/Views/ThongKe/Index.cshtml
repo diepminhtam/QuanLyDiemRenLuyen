@@ -1,0 +1,138 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model IEnumerable<DiemRenLuyen.Models.ViewModel.ThongKeViewModel>
+@{
+    ViewData["Title"] = "Thống kê kết quả rèn luyện";
+    var dotList = ViewBag.DanhSachDot as List<DiemRenLuyen.Models.SinhVienModels.DotDanhGia>;
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <a class="btn btn-success mb-3" asp-action="XuatExcelThongKe" asp-route-maDot="@Context.Request.Query["maDot"]">
+                    📥 Xuất Excel thống kê
+                </a>
+                <a class="btn btn-danger mb-3" asp-action="XuatPDFThongKe" asp-route-maDot="@Context.Request.Query["maDot"]">
+                    📄 Xuất PDF thống kê
+                </a>
+                <h2>📊 Thống kê kết quả rèn luyện</h2>
+
+
+                <form method="get" class="form-inline mb-3">
+                    <label for="maDot" class="mr-2">Chọn đợt đánh giá:</label>
+                    @{
+                        var selectedDot = Context.Request.Query["maDot"].ToString();
+                    }
+
+                    <select name="maDot" class="form-control mr-2">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var dot in dotList)
+                        {
+                            <option value="@dot.MaDot" selected="@(dot.MaDot == selectedDot ? "selected" : null)">
+                                HK @dot.HocKy - NH @dot.NamHoc
+                            </option>
+                        }
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">🔍 Lọc</button>
+                </form>
+
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Khoa</th>
+                            <th>Lớp</th>
+                            <th>Số SV</th>
+                            <th>Điểm TB</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.TenKhoa</td>
+                                <td>@item.TenLop</td>
+                                <td>@item.SoLuong</td>
+                                <td>@item.DiemTB.ToString("0.00")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <h4>📊 Biểu đồ Điểm Trung Bình theo Khoa</h4>
+                <canvas id="barChart" height="100"></canvas>
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('barChart').getContext('2d');
+
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.ChartLabels)),
+                datasets: [{
+                    label: 'Điểm trung bình',
+                    data: @Html.Raw(Json.Serialize(ViewBag.ChartValues)),
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Điểm TB'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Khoa'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

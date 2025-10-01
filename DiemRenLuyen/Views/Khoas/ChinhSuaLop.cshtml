@@ -1,0 +1,70 @@
+﻿@model DiemRenLuyen.Models.SinhVienModels.Lop
+
+@{
+    ViewData["Title"] = "Chỉnh sửa lớp";
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+                <div class="user-info">
+                    👤 @ViewBag.TenKhoa
+                    |
+                    <a asp-controller="TaiKhoans" asp-action="Index">Đăng xuất</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a asp-controller="Khoas" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Khoas" asp-action="PhieuChoDuyet">Phiếu chờ duyệt</a>
+                <a asp-controller="Khoas" asp-action="ThongKe">Thống kê</a>
+                <a asp-controller="Khoas" asp-action="PhanHoi">Phản hồi</a>
+                <a asp-controller="Khoas" asp-action="QuanLyLop">Quản lý Lớp</a>
+            </nav>
+
+            <main class="main1">
+                <h2>Chỉnh sửa lớp</h2>
+
+                <form asp-action="ChinhSuaLop" method="post">
+                    <input type="hidden" asp-for="MaLop" />
+
+                    <div class="form-group mb-3">
+                        <label>Tên lớp</label>
+                        <input asp-for="TenLop" class="form-control" />
+                        <span asp-validation-for="TenLop" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Giảng viên chủ nhiệm</label>
+                        <select asp-for="MaGV" class="form-control" asp-items="@(new SelectList(ViewBag.DanhSachGiangVien, "MaGV", "TenGV", Model.MaGV))">
+                            <option value="">-- Chọn giảng viên --</option>
+                        </select>
+                        <span asp-validation-for="MaGV" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Khoa</label>
+                        <input asp-for="MaKhoa" class="form-control" readonly value="@ViewBag.MaKhoa" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Lưu</button>
+                    <a asp-action="QuanLyLop" class="btn btn-secondary">Hủy</a>
+                </form>
+            </main>
+        </div>
+
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>

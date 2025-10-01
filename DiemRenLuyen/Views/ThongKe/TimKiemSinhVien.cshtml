@@ -1,0 +1,127 @@
+﻿@using DiemRenLuyen.Models.SinhVienModels
+@model DiemRenLuyen.Models.ViewModel.ThongKeSinhVienFilterViewModel
+
+@{
+    ViewData["Title"] = "Tìm kiếm sinh viên";
+    var dsDot = ViewBag.DanhSachDot as List<DotDanhGia>;
+    var dsKhoa = ViewBag.DanhSachKhoa as List<Khoa>;
+    var dsLop = ViewBag.DanhSachLop as List<Lop>;
+}
+
+
+
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <h2>🔍 Tìm kiếm sinh viên</h2>
+
+                <form method="get" class="form-inline mb-3">
+
+                    <input name="keyword" class="form-control mr-2" placeholder="Nhập mã hoặc tên sinh viên" value="@Model.Keyword" />
+
+                    <select name="maKhoa" class="form-control mr-2">
+                        <option value="">-- Chọn khoa --</option>
+                        @foreach (var k in dsKhoa)
+                        {
+                            <option value="@k.TenKhoa" selected="@(k.TenKhoa == Model.MaKhoa ? "selected" : null)">@k.TenKhoa</option>
+                        }
+                    </select>
+
+                    <select name="maLop" class="form-control mr-2">
+                        <option value="">-- Chọn lớp --</option>
+                        @foreach (var l in dsLop)
+                        {
+                            <option value="@l.TenLop" selected="@(l.TenLop == Model.MaLop ? "selected" : null)">@l.TenLop</option>
+                        }
+                    </select>
+
+                    <select name="maDot" class="form-control mr-2">
+                        <option value="">-- Chọn đợt đánh giá --</option>
+                        @foreach (var dot in dsDot)
+                        {
+                            var text = $"HK{dot.HocKy} - NH{dot.NamHoc}";
+                            <option value="@dot.MaDot" selected="@(dot.MaDot == Model.MaDot ? "selected" : null)">@text</option>
+                        }
+                    </select>
+
+                    <select name="xepLoai" class="form-control mr-2">
+                        <option value="">-- Xếp loại --</option>
+                        <option value="XuatSac" selected="@(Model.XepLoai == "XuatSac" ? "selected" : null)">Xuất sắc (≥90)</option>
+                        <option value="Tot" selected="@(Model.XepLoai == "Tot" ? "selected" : null)">Tốt (80-89)</option>
+                        <option value="Kha" selected="@(Model.XepLoai == "Kha" ? "selected" : null)">Khá (65-79)</option>
+                        <option value="TrungBinh" selected="@(Model.XepLoai == "TrungBinh" ? "selected" : null)">Trung bình (50-64)</option>
+                        <option value="Yeu" selected="@(Model.XepLoai == "Yeu" ? "selected" : null)">Yếu (&lt;50)</option>
+                    </select>
+
+                    <button class="btn btn-primary">Tìm kiếm</button>
+                </form>
+
+                @if (Model.KetQua != null && Model.KetQua.Any())
+                {
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Mã SV</th>
+                                <th>Họ tên</th>
+                                <th>Lớp</th>
+                                <th>Khoa</th>
+                                <th>Điểm</th>
+                                <th>Trạng thái</th>
+                                <th>Đợt đánh giá</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var sv in Model.KetQua)
+                            {
+                                <tr>
+                                    <td>@sv.MaSV</td>
+                                    <td>@sv.HoTen</td>
+                                    <td>@sv.TenLop</td>
+                                    <td>@sv.TenKhoa</td>
+                                    <td>@sv.Diem</td>
+                                    <td>@sv.TrangThai</td>
+                                    <td>@sv.DotDanhGia</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="text-muted">Không có kết quả phù hợp.</p>
+                }
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

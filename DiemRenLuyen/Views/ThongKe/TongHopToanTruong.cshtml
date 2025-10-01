@@ -1,0 +1,109 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model DiemRenLuyen.Models.ViewModel.ThongKeToanTruongViewModel
+@using DiemRenLuyen.Models.SinhVienModels
+
+@{
+    ViewData["Title"] = "Thống kê tổng hợp toàn trường";
+    var dsDot = ViewBag.DanhSachDot as List<DotDanhGia>;
+    var selectedMaDot = Context.Request.Query["maDot"].ToString();
+}
+
+
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <a class="btn btn-success" href="/ThongKe/XuatExcelTongHopToanTruong?maDot=@selectedMaDot">
+                    📥 Xuất Excel
+                </a>
+                <a class="btn btn-danger" href="/ThongKe/XuatPDFTongHopToanTruong?maDot=@selectedMaDot">
+                    📄 Xuất PDF
+                </a>
+
+                <h2>📊 Thống kê tổng hợp toàn trường</h2>
+
+                <form method="get" class="form-inline mb-4">
+                    <label class="mr-2">Chọn đợt:</label>
+                    <select name="maDot" class="form-control mr-2">
+                        <option value="">-- Chọn đợt đánh giá --</option>
+                        @foreach (var dot in dsDot)
+                        {
+                            var value = dot.MaDot;
+                            var text = $"HK{dot.HocKy} - NH{dot.NamHoc}";
+                            <option value="@value" selected="@(value == selectedMaDot ? "selected" : null)">@text</option>
+                        }
+
+                    </select>
+                    <button class="btn btn-primary">Xem thống kê</button>
+                </form>
+
+                @if (Model != null)
+                {
+                    <h4>Đợt đánh giá: @Model.DotDanhGia</h4>
+
+                    <table class="table table-bordered mt-3">
+                        <tr>
+                            <th>Tổng số sinh viên</th>
+                            <td>@Model.TongSoSinhVien</td>
+                        </tr>
+                        <tr>
+                            <th>Điểm trung bình</th>
+                            <td>@Model.DiemTrungBinh</td>
+                        </tr>
+                    </table>
+
+                    <h4>📈 Phân bố xếp loại</h4>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Xếp loại</th>
+                                <th>Số lượng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Xuất sắc (≥90)</td><td>@Model.XuatSac</td></tr>
+                            <tr><td>Tốt (80-89)</td><td>@Model.Tot</td></tr>
+                            <tr><td>Khá (65-79)</td><td>@Model.Kha</td></tr>
+                            <tr><td>Trung bình (50-64)</td><td>@Model.TrungBinh</td></tr>
+                            <tr><td>Yếu (&lt;50)</td><td>@Model.Yeu</td></tr>
+                        </tbody>
+                    </table>
+                }
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

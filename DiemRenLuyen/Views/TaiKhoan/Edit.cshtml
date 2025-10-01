@@ -1,0 +1,126 @@
+﻿@using DiemRenLuyen.Models.SinhVienModels
+
+@model DiemRenLuyen.Models.TaiKhoan
+
+
+@{
+    ViewData["Title"] = "Chỉnh sửa tài khoản";
+    var role = ViewBag.VaiTro as string;
+}
+
+<h2>Chỉnh sửa tài khoản</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="TenDangNhap" />
+
+    <div class="form-group">
+        <label asp-for="TenDangNhap"></label>
+        <input asp-for="TenDangNhap" class="form-control" readonly />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MatKhau"></label>
+        <input asp-for="MatKhau" class="form-control" />
+        <span asp-validation-for="MatKhau" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="VaiTro"></label>
+        <input asp-for="VaiTro" class="form-control" readonly />
+    </div>
+
+    <hr />
+
+    @if (role == "SinhVien")
+    {
+        var sv = ViewBag.SinhVien as DiemRenLuyen.Models.SinhVienModels.SinhVien;
+
+        <h4>Thông tin sinh viên</h4>
+        <div class="form-group">
+            <label>Họ tên</label>
+            <input name="HoTen" value="@sv?.HoTen" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Ngày sinh</label>
+            <input name="NgaySinh" type="date" value="@sv?.NgaySinh.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Giới tính</label><br />
+            <label><input type="radio" name="GioiTinh" value="true" @(sv?.GioiTinh == true ? "checked" : "") /> Nam</label>
+            <label><input type="radio" name="GioiTinh" value="false" @(sv?.GioiTinh == false ? "checked" : "") /> Nữ</label>
+        </div>
+        <div class="form-group">
+            <label>Quê quán</label>
+            <input name="QueQuan" value="@sv?.QueQuan" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Mã lớp</label>
+            <select name="MaLop" class="form-control">
+                <option value="">-- Chọn lớp --</option>
+                @foreach (var lop in ViewBag.LopList as SelectList)
+                {
+                    <option value="@lop.Value" selected="@(sv?.MaLop == lop.Value ? "selected" : null)">@lop.Text</option>
+                }
+            </select>
+            <div class="form-group">
+                <label>Email</label>
+                <input name="Email" value="@sv?.Email" class="form-control" />
+            </div>
+        </div>
+    }
+    else if (role == "GiangVien")
+    {
+        var gv = ViewBag.GiangVien as GiangVien;
+
+
+        <h4>Thông tin giảng viên</h4>
+        <div class="form-group">
+            <label>Tên GV</label>
+            <input name="TenGV" value="@gv?.TenGV" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input name="Email" value="@gv?.Email" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Điện thoại</label>
+            <input name="DienThoai" value="@gv?.DienThoai" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Mã khoa</label>
+            <select name="MaKhoa" class="form-control">
+                <option value="">-- Chọn khoa --</option>
+                @foreach (var khoa in ViewBag.KhoaList as SelectList)
+                {
+                    <option value="@khoa.Value" selected="@(gv?.MaKhoa == khoa.Value ? "selected" : null)">@khoa.Text</option>
+                }
+            </select>
+        </div>
+    }
+    else if (role == "Khoa")
+    {
+        var khoa = ViewBag.Khoa as DiemRenLuyen.Models.SinhVienModels.Khoa;
+
+        <h4>Thông tin khoa</h4>
+        <div class="form-group">
+            <label>Mã khoa</label>
+            <input name="MaKhoa" class="form-control" value="@khoa?.MaKhoa" readonly />
+        </div>
+        <div class="form-group">
+            <label>Tên khoa</label>
+            <input name="TenKhoa" class="form-control" value="@khoa?.TenKhoa" />
+        </div>
+        <div class="form-group">
+            <label>Mã GV trưởng khoa</label>
+            <input name="MaGVTruongKhoa" class="form-control" value="@khoa?.MaGVTruongKhoa" />
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary mt-3">Lưu thay đổi</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

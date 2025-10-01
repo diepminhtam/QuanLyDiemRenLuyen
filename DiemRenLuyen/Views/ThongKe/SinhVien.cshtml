@@ -1,0 +1,138 @@
+﻿@model IEnumerable<DiemRenLuyen.Models.ViewModel.ThongKeSinhVienViewModel>
+@using DiemRenLuyen.Models.SinhVienModels
+
+@{
+    ViewData["Title"] = "Thống kê theo sinh viên";
+    var dots = ViewBag.DanhSachDot as List<DotDanhGia>;
+    var selectedDot = Context.Request.Query["maDot"].ToString(); // ✅ dùng để so sánh chọn đợt
+}
+
+@* <form method="get" class="form-inline mb-3">
+    <label class="mr-2">Năm học:</label>
+    <input type="number" name="namHoc" class="form-control mr-3" placeholder="VD: 2024" value="@Context.Request.Query["namHoc"]" />
+
+    <label class="mr-2">Học kỳ:</label>
+    <select name="hocKy" class="form-control mr-3">
+        <option value="">--Chọn--</option>
+        <option value="1" selected="@(Context.Request.Query["hocKy"]=="1")">Học kỳ 1</option>
+        <option value="2" selected="@(Context.Request.Query["hocKy"]=="2")">Học kỳ 2</option>
+    </select>
+
+    <label class="mr-2">Trạng thái:</label>
+    <select name="trangThai" class="form-control mr-3">
+        <option value="">--Tất cả--</option>
+        <option value="Đã duyệt" selected="@(Context.Request.Query["trangThai"]=="Đã duyệt")">Đã duyệt</option>
+        <option value="Chưa duyệt" selected="@(Context.Request.Query["trangThai"]=="Chưa duyệt")">Chưa duyệt</option>
+    </select>
+
+    <label class="mr-2">Xếp loại:</label>
+    <select name="xepLoai" class="form-control mr-3">
+        <option value="">--Tất cả--</option>
+        <option value="XuatSac">Xuất sắc</option>
+        <option value="Tot">Tốt</option>
+        <option value="Kha">Khá</option>
+        <option value="TrungBinh">Trung bình</option>
+        <option value="Yeu">Yếu</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary">Lọc</button>
+</form> *@
+
+<!-- Form lọc theo đợt đánh giá -->
+
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                
+                <h2>📋 Thống kê từng sinh viên</h2>
+
+                <!-- Nút xuất Excel và PDF giữ nguyên đúng mã đợt -->
+                <a class="btn btn-success mb-3"
+                   asp-action="XuatExcel"
+                   asp-route-maDot="@selectedDot">
+                    📥 Xuất Excel
+                </a>
+
+                <a class="btn btn-danger mb-3"
+                   asp-action="XuatPDF"
+                   asp-route-maDot="@selectedDot">
+                    📄 Xuất PDF
+                </a>
+
+                <form method="get" class="form-inline mb-3">
+                    <label class="mr-2 font-weight-bold">Chọn đợt:</label>
+                    <select name="maDot" class="form-control mr-2">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var dot in dots)
+                        {
+                            var dotText = $"HK{dot.HocKy} - NH{dot.NamHoc}";
+                            var isSelected = selectedDot == dot.MaDot ? "selected" : "";
+                            <option value="@dot.MaDot" selected="@isSelected">@dotText</option>
+                        }
+                    </select>
+                    <button class="btn btn-primary">Lọc</button>
+                </form>
+
+                <!-- Bảng thống kê sinh viên -->
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Mã SV</th>
+                            <th>Họ tên</th>
+                            <th>Lớp</th>
+                            <th>Khoa</th>
+                            <th>Điểm</th>
+                            <th>Trạng thái</th>
+                            <th>Đợt đánh giá</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sv in Model)
+                        {
+                            <tr>
+                                <td>@sv.MaSV</td>
+                                <td>@sv.HoTen</td>
+                                <td>@sv.TenLop</td>
+                                <td>@sv.TenKhoa</td>
+                                <td>@sv.Diem</td>
+                                <td>@sv.TrangThai</td>
+                                <td>@sv.DotDanhGia</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <a class="btn btn-info" asp-action="BieuDoXepLoai">🎯 Xem biểu đồ xếp loại</a>
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

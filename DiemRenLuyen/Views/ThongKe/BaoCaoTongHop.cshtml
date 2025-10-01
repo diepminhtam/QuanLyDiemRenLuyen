@@ -1,0 +1,117 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model DiemRenLuyen.Models.ViewModel.BaoCaoTongHopViewModel
+
+@using DiemRenLuyen.Models.SinhVienModels
+@{
+    ViewData["Title"] = "📈 Báo cáo tổng hợp toàn trường";
+    var dsDot = ViewBag.DanhSachDot as List<DotDanhGia>;
+    var selectedMaDot = Context.Request.Query["maDot"].ToString();
+}
+
+
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <h2>@ViewData["Title"]</h2>
+                <a class="btn btn-success" href="@Url.Action("XuatExcelBaoCaoTongHop", "ThongKe", new { maDot = selectedMaDot })">
+                    📥 Xuất Excel báo cáo tổng hợp
+                </a>
+                <!-- 🔽 Nút Xuất PDF -->
+                <a class="btn btn-danger" href="@Url.Action("XuatPdfBaoCaoTongHop", "ThongKe", new { maDot = selectedMaDot })">
+                    📄 Xuất PDF báo cáo tổng hợp
+                </a>
+                <!-- 🔽 Form chọn đợt đánh giá -->
+                <form method="get" class="form-inline mb-4">
+                    <label class="mr-2">Chọn đợt đánh giá:</label>
+                    <select name="maDot" class="form-control">
+                        <option value="">-- Chọn đợt đánh giá --</option>
+                        @foreach (var dot in dsDot)
+                        {
+                            var value = dot.MaDot;
+                            var text = $"HK{dot.HocKy} - NH{dot.NamHoc}";
+
+                            if (value == selectedMaDot)
+                            {
+                                <option value="@value" selected>@text</option>
+                            }
+                            else
+                            {
+                                <option value="@value">@text</option>
+                            }
+                        }
+                    </select>
+
+                    <button class="btn btn-primary">Xem báo cáo</button>
+                </form>
+
+                @if (Model != null)
+                {
+                    <h4>📘 Đợt đánh giá: @Model.DotDanhGia</h4>
+
+                    <table class="table table-bordered">
+                        <tr><th>Điểm trung bình toàn trường</th><td>@Model.DiemTrungBinhToanTruong</td></tr>
+                        <tr><th>Số lượng SV chưa nộp phiếu</th><td>@Model.SoLuongChuaNop</td></tr>
+                    </table>
+
+                    <h4>📊 Tỷ lệ hoàn thành theo khoa</h4>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Khoa</th>
+                                <th>Tổng SV</th>
+                                <th>Đã nộp</th>
+                                <th>Tỷ lệ hoàn thành (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.TyLeHoanThanhTheoKhoa)
+                            {
+                                <tr>
+                                    <td>@item.TenKhoa</td>
+                                    <td>@item.TongSV</td>
+                                    <td>@item.SoSVDaNop</td>
+                                    <td>@item.TyLeHoanThanh %</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

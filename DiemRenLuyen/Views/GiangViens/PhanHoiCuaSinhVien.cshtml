@@ -1,0 +1,73 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<DiemRenLuyen.Models.GiangVienViewModels.PhanHoiViewModelGV>
+@{
+    ViewData["Title"] = "Phản hồi của sinh viên";
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+                <div class="user-info">
+                    @* <span>@Model.TenGV</span> *@
+                    <a asp-controller="TaiKhoans" asp-action="Index">Đăng xuất</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a asp-controller="GiangViens" asp-action="Index">Trang chủ</a>
+                <a asp-controller="GiangViens" asp-action="DanhSachPhieu">Duyệt phiếu</a>
+                <a asp-controller="GiangViens" asp-action="DaDuyet">Phiếu đã duyệt</a>
+                <a asp-controller="GiangViens" asp-action="PhanHoiCuaSinhVien">Phiếu đã duyệt</a>
+            </nav>
+
+            <main class="main1">
+                <h2>Phản hồi sinh viên chưa xử lý</h2>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Mã SV</th>
+                            <th>Họ tên</th>
+                            <th>Nội dung phản hồi</th>
+                            <th>Minh chứng</th>
+                            <th>Phản hồi lại</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MaSV</td>
+                                <td>@item.HoTen</td>
+                                <td>@item.NoiDungPhanHoi</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.TepMinhChung))
+                                    {
+                                        <a href="@item.TepMinhChung" target="_blank">Xem minh chứng</a>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="XemLai_Update" asp-route-maPhieu="@item.MaPhieu" class="btn btn-primary btn-sm">Xem phiếu</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </main>
+        </div>
+
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>
+
+

@@ -1,0 +1,152 @@
+﻿@model DiemRenLuyen.Models.TaiKhoan
+@{
+    ViewData["Title"] = "Tạo tài khoản";
+}
+
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <h2>Tạo tài khoản</h2>
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="TenDangNhap"></label>
+                        <input asp-for="TenDangNhap" class="form-control" />
+                        <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="MatKhau"></label>
+                        <input asp-for="MatKhau" type="password" class="form-control" />
+                        <span asp-validation-for="MatKhau" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="VaiTro"></label>
+                        <select asp-for="VaiTro" class="form-control">
+                            <option value="">-- Chọn vai trò --</option>
+                            <option value="SV">Sinh viên</option>
+                            <option value="GV">Giảng viên</option>
+                            <option value="KH">Khoa</option>
+                            <option value="CTSV">Phòng CTSV</option>
+                        </select>
+                        <span asp-validation-for="VaiTro" class="text-danger"></span>
+                    </div>
+
+                    <hr />
+
+                    <div id="form-sinhvien" style="display:none;">
+                        <h4>Thông tin sinh viên</h4>
+                        <input name="HoTen" class="form-control" placeholder="Họ tên" />
+                        <input name="NgaySinh" type="date" class="form-control" placeholder="Ngày sinh" />
+                        <label>Giới tính:</label><br />
+                        <input type="radio" name="GioiTinh" value="true" /> Nam
+                        <input type="radio" name="GioiTinh" value="false" /> Nữ
+                        <input name="QueQuan" class="form-control" placeholder="Quê quán" />
+                        <label>Lớp:</label>
+                        <select name="MaLop" class="form-control">
+                            <option value="">-- Chọn lớp --</option>
+                            @foreach (var lop in ViewBag.LopList as SelectList)
+                            {
+                                <option value="@lop.Value">@lop.Text</option>
+                            }
+                        </select>
+                        <input name="Email" class="form-control" placeholder="Email" />
+                    </div>
+
+                    <div id="form-giangvien" style="display:none;">
+                        <h4>Thông tin giảng viên</h4>
+                        <input name="TenGV" class="form-control" placeholder="Tên giảng viên" />
+                        <input name="Email" class="form-control" placeholder="Email" />
+                        <input name="DienThoai" class="form-control" placeholder="Điện thoại" />
+                        <label>Khoa:</label>
+                        <select name="MaKhoa" class="form-control">
+                            <option value="">-- Chọn khoa --</option>
+                            @foreach (var khoa in ViewBag.KhoaList as SelectList)
+                            {
+                                <option value="@khoa.Value">@khoa.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div id="form-khoa" style="display:none;">
+                        <h4>Thông tin khoa</h4>
+                        <input name="MaKhoa" class="form-control" placeholder="Mã khoa" />
+                        <input name="TenKhoa" class="form-control" placeholder="Tên khoa" />
+                        <input name="MaGVTruongKhoa" class="form-control" placeholder="Mã GV trưởng khoa (có thể trống)" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Tạo</button>
+                </form>
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>
+
+
+
+
+
+
+
+@section Scripts {
+    <script>
+        const roleSelector = document.querySelector("select[name='VaiTro']");
+        const formSV = document.getElementById("form-sinhvien");
+        const formGV = document.getElementById("form-giangvien");
+        const formKhoa = document.getElementById("form-khoa");
+
+        function updateFormDisplay() {
+            const value = roleSelector.value;
+            formSV.style.display = value === "SV" ? "block" : "none";
+            formGV.style.display = value === "GiangGVVien" ? "block" : "none";
+            formKhoa.style.display = value === "KH" ? "block" : "none";
+        }
+
+        roleSelector.addEventListener("change", updateFormDisplay);
+        updateFormDisplay(); // gọi khi load lại trang
+    </script>
+}

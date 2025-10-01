@@ -1,0 +1,129 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<DiemRenLuyen.Models.KhoaViewModels.PhieuChoDuyetViewModel>
+@{
+    ViewData["Title"] = "Phiếu chờ duyệt";
+    var lopDangChon = (string)ViewBag.LopDangChon as string ?? "";
+    var dsLop = ViewBag.DanhSachLop as List<string>;
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+                <div class="user-info">
+                    👤 @ViewBag.TenKhoa
+                    |
+                    <a asp-controller="TaiKhoans" asp-action="Index">Đăng xuất</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a asp-controller="Khoas" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Khoas" asp-action="PhieuChoDuyet">Phiếu chờ duyệt</a>
+                <a asp-controller="Khoas" asp-action="ThongKe">Thống kê</a>
+                <a asp-controller="Khoas" asp-action="PhanHoi">Phản hồi</a>
+            </nav>
+
+            <main class="main1">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+                <h2 class="mb-3">Danh sách phiếu chờ duyệt</h2>
+
+                <form method="get" asp-action="PhieuChoDuyet">
+                    <div class="form-group row mb-3">
+                        <label class="col-sm-2 col-form-label">Chọn lớp:</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="lop" onchange="this.form.submit()">
+                                <option value="">-- Tất cả lớp --</option>
+                                @foreach (var lop in dsLop)
+                                {
+                                    if (lop == lopDangChon)
+                                    {
+                                        <option value="@lop" selected="selected">@lop</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@lop">@lop</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </form>
+                @if (!string.IsNullOrEmpty(lopDangChon))
+                {
+                    <p><strong>Sĩ số lớp:</strong> @ViewBag.SySo, <strong>Đã duyệt:</strong> @ViewBag.SoPhieuDaDuyet phiếu</p>
+                }
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã phiếu</th>
+                            <th>Mã SV</th>
+                            <th>Họ tên</th>
+                            <th>Lớp</th>
+                            <th>Đợt đánh giá</th>
+                            <th>Điểm đề xuất</th>
+                            <th>Xếp loại</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center">Không có phiếu nào cần duyệt.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int stt = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>@item.MaPhieu</td>
+                                    <td>@item.MaSV</td>
+                                    <td>@item.HoTen</td>
+                                    <td>@item.Lop</td>
+                                    <td>@item.DotDanhGia</td>
+                                    <td>@item.DiemTongCong</td>
+                                    <td>@item.XepLoai</td>
+                                    <td>
+                                        <a asp-action="ChiTietPhieu" asp-route-maPhieu="@item.MaPhieu" class="btn btn-sm btn-primary">Xem chi tiết</a>
+                                    </td>
+                                </tr>
+                                stt++;
+                            }
+                        }
+                    </tbody>
+                </table>
+                <form asp-action="XepLoaiVaDuyet" method="post">
+                    <input type="hidden" name="lop" value="@ViewBag.LopDangChon" />
+                    <button type="submit" class="btn btn-success mb-3"
+                    @(ViewBag.CoTheDuyet == true ? "" : "disabled")>
+                        Xếp loại và duyệt phiếu
+                    </button>
+                </form>
+            </main>
+        </div>
+
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>
+

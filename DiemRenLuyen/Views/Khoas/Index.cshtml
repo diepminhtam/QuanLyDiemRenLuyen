@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ Khoa";
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+                <div class="user-info">
+                    👤 @ViewBag.TenKhoa
+                    |
+                    <a asp-controller="TaiKhoans" asp-action="Index">Đăng xuất</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a asp-controller="Khoas" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Khoas" asp-action="PhieuChoDuyet">Phiếu chờ duyệt</a>
+                <a asp-controller="Khoas" asp-action="ThongKe">Thống kê</a>
+                <a asp-controller="Khoas" asp-action="QuanLyLop">Quản lý lớp</a>
+            </nav>
+
+            <main class="main1">
+                <h2>🎓 Chào mừng cán bộ đến với Hệ thống chấm điểm rèn luyện</h2>
+
+                <div class="guide-box">
+                    <h4>📘 Hướng dẫn nhanh</h4>
+                    <ul>
+                        <li>📋 Xem danh sách phiếu chờ duyệt trong mục <strong>“Phiếu chờ duyệt”</strong></li>
+                        <li>📊 Xem thống kê điểm rèn luyện theo lớp/khoa trong mục <strong>“Thống kê”</strong></li>
+                        <li>📚 Quản lý lớp, xem danh sách sinh viên trong mục <strong>“Quản lý lớp”</strong></li>
+                        <li>📩 Xử lý các phản hồi từ sinh viên trong mục <strong>“Phản hồi”</strong></li>
+                    </ul>
+                </div>
+
+                <a asp-controller="Khoas" asp-action="PhieuChoDuyet" class="btn-start">🚀 Xử lý phiếu ngay</a>
+            </main>
+        </div>
+
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>

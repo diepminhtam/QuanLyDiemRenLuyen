@@ -1,0 +1,92 @@
+﻿@model IEnumerable<DiemRenLuyen.Models.ViewModel.ThongKeViewModel>
+@using DiemRenLuyen.Models.SinhVienModels
+@{
+    ViewData["Title"] = "📊 Thống kê theo lớp";
+    var dots = ViewBag.DanhSachDot as List<DotDanhGia>;
+    var selectedMaDot = Context.Request.Query["maDot"].ToString();
+}
+
+
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a href="@Url.Action("SinhVien", "ThongKe")"><i class="fas fa-user-graduate"></i> Theo sinh viên</a>
+                <a href="@Url.Action("ChiTietTheoLop", "ThongKe")"><i class="fas fa-chart-line"></i> Theo lớp</a>
+                <a href="@Url.Action("Index", "ThongKe")"><i class="fas fa-school"></i> Theo khoa</a>
+                <a href="@Url.Action("TongHopToanTruong", "ThongKe")"><i class="fas fa-university"></i> Toàn trường</a>
+                <a href="@Url.Action("BaoCaoTongHop", "ThongKe")"><i class="fas fa-file-alt"></i> Báo cáo tổng hợp</a>
+                <a href="@Url.Action("BieuDoXepLoai", "ThongKe")"><i class="fas fa-chart-pie"></i> Biểu đồ xếp loại</a>
+
+                <h5>🧑‍🎓 Sinh viên</h5>
+                <a href="@Url.Action("TimKiemSinhVien", "ThongKe")"><i class="fas fa-search"></i> Tìm kiếm nâng cao</a>
+                <a href="@Url.Action("Index", "XacNhanKhoa")"><i class="fas fa-check-square"></i> Xác nhận đánh giá khoa</a>
+
+                <h5>⚙️ Hệ thống</h5>
+                <a href="@Url.Action("Index", "DotDanhGia")"><i class="fas fa-calendar-alt"></i> Đợt đánh giá</a>
+                <a href="@Url.Action("Index", "TieuChi")"><i class="fas fa-list-ul"></i> Tiêu chí đánh giá</a>
+                <a href="@Url.Action("Index", "TaiKhoan")"><i class="fas fa-user-cog"></i> Quản lý tài khoản</a>
+
+            </nav>
+
+            <main>
+                <h2 class="mt-4">📊 Thống kê kết quả rèn luyện theo lớp</h2>
+
+                <form method="get" class="form-inline mb-3">
+                    <label class="mr-2">Chọn đợt đánh giá:</label>
+                    <select name="maDot" class="form-control mr-2">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var dot in dots)
+                        {
+                            var dotText = $"HK{dot.HocKy} - NH{dot.NamHoc}";
+                            <option value="@dotText" selected="@(selectedMaDot == dotText ? "selected" : null)">
+                                @dotText
+                            </option>
+                        }
+                    </select>
+                    <button class="btn btn-primary">Lọc</button>
+                </form>
+
+                <div class="mb-3">
+                    <a class="btn btn-success" asp-action="XuatExcelLop" asp-route-maDot="@selectedMaDot">📥 Xuất Excel</a>
+                    <a class="btn btn-danger" href="/ThongKe/XuatPDFLop?maDot=@selectedMaDot">📄 Xuất PDF</a>
+                    <a class="btn btn-info" href="/ThongKe/BieuDoLop?maDot=@selectedMaDot">📈 Xem biểu đồ</a>
+                </div>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Tên khoa</th>
+                            <th>Tên lớp</th>
+                            <th>Số lượng sinh viên</th>
+                            <th>Điểm trung bình</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.TenKhoa</td>
+                                <td>@item.TenLop</td>
+                                <td>@item.SoLuong</td>
+                                <td>@string.Format("{0:0.00}", item.DiemTB)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </main>
+        </div>
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>
+

@@ -1,0 +1,72 @@
+﻿@model IEnumerable<DiemRenLuyen.Models.SinhVienModels.Lop>
+
+@{
+    ViewData["Title"] = "Quản lý lớp";
+    var tenKhoa = ViewBag.TenKhoa as string ?? "";
+}
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-content">
+                <h2>Hệ thống chấm điểm rèn luyện</h2>
+                <div class="user-info">
+                    👤 @tenKhoa
+                    |
+                    <a asp-controller="TaiKhoans" asp-action="Index">Đăng xuất</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav>
+                <a asp-controller="Khoas" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Khoas" asp-action="PhieuChoDuyet">Phiếu chờ duyệt</a>
+                <a asp-controller="Khoas" asp-action="ThongKe">Thống kê</a>
+                <a asp-controller="Khoas" asp-action="QuanLyLop" class="active">Quản lý lớp</a>
+            </nav>
+
+            <main class="main1">
+                <h2>Quản lý lớp thuộc khoa của bạn</h2>
+
+                <p>
+                    <a asp-action="TaoLop" class="btn btn-primary">Thêm lớp mới</a>
+                </p>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Mã lớp</th>
+                            <th>Tên lớp</th>
+                            <th>Giảng viên chủ nhiệm</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var lop in Model)
+                        {
+                            <tr>
+                                <td>@lop.MaLop</td>
+                                <td>@lop.TenLop</td>
+                                <td>@lop.GiangVien.TenGV</td>
+                                <td>
+                                    <a asp-action="ChinhSuaLop" asp-route-id="@lop.MaLop" class="btn btn-warning btn-sm">Sửa</a>
+
+                                    <form asp-action="XoaLop" asp-route-id="@lop.MaLop" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc muốn xóa lớp này không?');">
+                                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                    </form>
+
+                                    <a asp-action="DanhSachSinhVien" asp-route-maLop="@lop.MaLop" class="btn btn-info btn-sm">Xem Sinh Viên</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </main>
+        </div>
+
+        <footer>
+            © 2025 – Hệ thống chấm điểm rèn luyện
+        </footer>
+    </div>
+</body>
